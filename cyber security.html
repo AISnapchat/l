@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>درع المستقبل | الأمن السيبراني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #00ff9d;
+      --primary-dark: #00cc7a;
+      --dark: #000000;
+      --glass: rgba(0, 255, 157, 0.08);
+      --gray: #b0b0b0;
+      --light: #e0ffe8;
+      --glow: 0 0 35px rgba(0, 255, 157, 0.4);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--dark);
+      color: var(--light);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    #particles-js { position:fixed; inset:0; z-index:-2; background: radial-gradient(circle at 15% 85%, rgba(0,255,157,0.08), transparent 60%); }
+
+    .grid-bg { position:fixed; inset:0; background: linear-gradient(rgba(0,255,157,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,157,0.05) 1px, transparent 1px); background-size:50px 50px; opacity:0.25; z-index:-1; }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1rem 5%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,255,157,0.2);
+    }
+
+    .nav-container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+
+    .logo { font-size: 1.8rem; font-weight: 900; background: linear-gradient(90deg, var(--primary), #00cc7a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .menu-toggle { display: none; font-size: 1.8rem; background: none; border: none; color: var(--primary); cursor: pointer; }
+
+    nav { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+
+    nav a {
+      color: var(--gray);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    nav a:hover, nav a.active { color: white; }
+
+    nav a::after { content:''; position:absolute; width:0; height:2px; bottom:-6px; left:0; background:var(--primary); transition:width 0.3s; }
+
+    nav a:hover::after, nav a.active::after { width:100%; }
+
+    .hero { min-height:90vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:0 5%; }
+
+    .hero h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight:900; line-height:1.1; margin-bottom:1.2rem; background:linear-gradient(90deg,#fff,var(--primary)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+    .hero p { font-size: clamp(1.1rem,4vw,1.4rem); color:var(--gray); max-width:720px; margin:0 auto 2rem; }
+
+    .cta-btn { padding:0.9rem 2.5rem; font-size:1.1rem; background:linear-gradient(45deg,var(--primary),#00cc7a); color:#000; border:none; border-radius:50px; text-decoration:none; display:inline-block; font-weight:bold; box-shadow:var(--glow); transition:all 0.4s; }
+
+    .cta-btn:hover { transform:translateY(-6px); box-shadow:0 0 60px rgba(0,255,157,0.5); }
+
+    .section { padding:80px 5% 60px; opacity:0; transform:translateY(40px); transition:all 0.8s ease-out; }
+
+    .section.visible { opacity:1; transform:translateY(0); }
+
+    h2 { text-align:center; font-size:clamp(2.2rem,6vw,3.2rem); margin-bottom:2.5rem; background:linear-gradient(90deg,var(--primary),#fff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+    .cards-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.8rem; max-width:1300px; margin:0 auto; }
+
+    .card { background:var(--glass); border:1px solid rgba(0,255,157,0.22); border-radius:16px; padding:1.8rem; backdrop-filter:blur(10px); transition:all 0.4s ease; }
+
+    .card:hover { transform:translateY(-10px); border-color:var(--primary); box-shadow:var(--glow); }
+
+    .card h3 { color:var(--primary); font-size:1.45rem; margin-bottom:1rem; }
+
+    .info-text { max-width:800px; margin:0 auto 2.5rem; font-size:1.15rem; color:var(--gray); text-align:center; }
+
+    .cyber-image { width:100%; max-width:720px; border-radius:14px; margin:2rem auto; display:block; box-shadow:0 8px 30px rgba(0,0,0,0.5); border:1px solid rgba(0,255,157,0.25); }
+
+    .experts-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2rem; margin-top:2rem; }
+
+    .expert-card { background:var(--glass); border:1px solid rgba(0,255,157,0.3); border-radius:12px; padding:1.5rem; text-align:center; }
+
+    .social-link { color:var(--primary); text-decoration:none; font-weight:bold; display:block; margin-top:0.8rem; }
+
+    footer { background:#000; padding:3rem 5% 2rem; text-align:center; border-top:1px solid rgba(0,255,157,0.18); font-size:1rem; color:var(--gray); }
+
+    @media (max-width:768px) {
+      .menu-toggle { display:block; }
+      nav { display:none; flex-direction:column; position:absolute; top:100%; right:0; background:rgba(0,0,0,0.95); width:100%; padding:1.5rem 0; border-top:1px solid rgba(0,255,157,0.2); }
+      nav.active { display:flex; }
+      nav a { margin:0.8rem 0; text-align:center; font-size:1.1rem; }
+      .cards-container, .experts-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+<div class="grid-bg"></div>
+
+<header id="header">
+  <div class="nav-container">
+    <div class="logo">درع المستقبل</div>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <nav id="mainNav">
+      <a href="#home" class="active">الرئيسية</a>
+      <a href="#tips">نصائح عملية</a>
+      <a href="#tools">أدوات</a>
+      <a href="#experts">خبراء بارزون</a>
+      <a href="#faq">أسئلة شائعة</a>
+      <a href="#future">المستقبل في السعودية</a>
+      <a href="#resources">موارد تعليمية</a>
+      <a href="#women">دور المرأة</a>
+      <a href="#ai-risks">مخاطر الذكاء الاصطناعي</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>الأمن السيبراني<br>درعك اليومي في 2026</h1>
+    <p>نصائح أساسية + شرح HTTP/HTTPS + خبراء سعوديين + أقسام إضافية</p>
+    <a href="#tips" class="cta-btn">ابدأ بالنصائح الآن</a>
+  </div>
+</section>
+
+<section class="section" id="tips">
+  <h2>أهم 6 نصائح أمنية عملية لكل مستخدم</h2>
+  <div class="cards-container">
+    <div class="card">
+      <h3>1. لا تثق بسهولة أبدًا</h3>
+      <p>معظم الهجمات تبدأ بالهندسة الاجتماعية. لا تشارك رموز تحقق أو بيانات شخصية مع أي شخص بدون التحقق المباشر من المصدر الرسمي.</p>
+    </div>
+    <div class="card">
+      <h3>2. تحقق من HTTPS دائمًا</h3>
+      <p>HTTP = نقل بيانات غير مشفر (عرضة للتجسس والسرقة). HTTPS = نقل مشفر بشهادة SSL/TLS (يحمي كلمات المرور وبيانات البطاقة). تأكد من وجود "قفل" أخضر أو https:// قبل إدخال أي بيانات حساسة (مثل Absher أو البنوك).</p>
+    </div>
+    <div class="card">
+      <h3>3. لا تضغط روابط مشبوهة</h3>
+      <p>حتى لو جاءت من رقم سعودي معروف، افحص الرابط بـ VirusTotal أو hover عليه لترى الوجهة الحقيقية.</p>
+    </div>
+    <div class="card">
+      <h3>4. استخدم كلمات مرور قوية ومدير كلمات مرور</h3>
+      <p>كلمة مرور مختلفة لكل حساب، طول 16+ حرف. استخدم Bitwarden (مجاني) لتخزينها بأمان.</p>
+    </div>
+    <div class="card">
+      <h3>5. فعّل التحقق بخطوتين (2FA) في كل مكان</h3>
+      <p>يفضل تطبيق Authy أو Google Authenticator بدلاً من SMS لأن الرسائل يمكن اعتراضها.</p>
+    </div>
+    <div class="card">
+      <h3>6. لا تستخدم واي فاي عام بدون VPN</h3>
+      <p>في المقاهي أو المطارات، شغّل VPN موثوق (مثل Proton VPN) لتشفير اتصالك.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experts">
+  <h2>خبراء ومناصب عالية في الأمن السيبراني بالسعودية</h2>
+  <div class="info-text">
+    شخصيات سعودية بارزة (تابعهم على تويتر/X أو LinkedIn لمتابعة أحدث الأخبار والنصائح).
+  </div>
+  <div class="experts-grid">
+    <div class="expert-card">
+      <h3>د. فاطمة الحربي</h3>
+      <p>فائزة بجائزة أفضل امرأة في العالم في الأمن السيبراني 2025 (للعام الثاني).</p>
+      <a href="https://x.com/FatemahAlharbi" class="social-link" target="_blank">@FatemahAlharbi على X (تويتر)</a>
+    </div>
+    <div class="expert-card">
+      <h3>المهندس ماجد المزيد</h3>
+      <p>محافظ الهيئة الوطنية للأمن السيبراني (NCA) بمرتبة وزير.</p>
+      <a href="https://x.com/majedalmazyed" class="social-link" target="_blank">@majedalmazyed على X</a>
+      <a href="https://sa.linkedin.com/in/majed-al-mazyed-5130a517" class="social-link" target="_blank">LinkedIn</a>
+    </div>
+    <div class="expert-card">
+      <h3>الدكتور سعد العبودي</h3>
+      <p>الرئيس التنفيذي لشركة SITE (الشركة السعودية لتقنية المعلومات).</p>
+      <a href="https://www.linkedin.com/in/saad-alaboodi" class="social-link" target="_blank">LinkedIn (حساب مرتبط بشركة SITE)</a>
+    </div>
+    <div class="expert-card">
+      <h3>عبدالله الجابر</h3>
+      <p>خبير أمن سيبراني ومبادرات حماية الأطفال في الفضاء الرقمي.</p>
+      <a href="https://x.com/AlJaber" class="social-link" target="_blank">@AlJaber على X</a>
+    </div>
+    <div class="expert-card">
+      <h3>د. علي الشهري</h3>
+      <p>خبير أمن سيبراني متخصص في حماية الهوية الرقمية والاحتيال المالي.</p>
+      <a href="https://x.com/CryptoAlshehri" class="social-link" target="_blank">@CryptoAlshehri على X</a>
+    </div>
+    <div class="expert-card">
+      <h3>إبراهيم الشمراني</h3>
+      <p>خبير في الاتحاد السعودي للأمن السيبراني والبرمجة والدرونز.</p>
+      <a href="https://x.com/shamrani" class="social-link" target="_blank">@shamrani على X</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <h2>أسئلة شائعة</h2>
+  <div class="cards-container">
+    <div class="card">
+      <h3>ما الفرق بين فيروس وmalware؟</h3>
+      <p>الفيروس ينتشر ذاتيًا، أما malware تشمل ransomware، spyware، trojans، وغيرها.</p>
+    </div>
+    <div class="card">
+      <h3>كيف يساعد الـ AI في الهجمات؟</h3>
+      <p>يُستخدم في deepfake phishing وهجمات آلية أسرع، لكنه أيضًا يُستخدم في الكشف المبكر.</p>
+    </div>
+    <div class="card">
+      <h3>كيف أحمي حسابي على Absher؟</h3>
+      <p>فعّل 2FA، لا تشارك رموز التحقق، وتحقق من HTTPS دائمًا.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="future">
+  <h2>مستقبل الأمن السيبراني في السعودية 2026+</h2>
+  <div class="info-text">
+    مع رؤية 2030، السعودية تستثمر في تدريب 100,000+ متخصص، تقنيات post-quantum، ومكافحة AI-driven attacks. عدد المتخصصين تجاوز 21,700 (32% نساء)، والمركز الأول عربيًا.
+  </div>
+</section>
+
+<section class="section" id="women">
+  <h2>دور المرأة في الأمن السيبراني السعودي</h2>
+  <div class="info-text">
+    نسبة النساء في المجال وصلت 32% (أعلى من المتوسط العالمي)، مع فوز سعوديات بجوائز عالمية مثل د. فاطمة الحربي (أفضل امرأة في العالم 2025).
+  </div>
+</section>
+
+<section class="section" id="ai-risks">
+  <h2>مخاطر الذكاء الاصطناعي في الهجمات</h2>
+  <div class="info-text">
+    الـ AI يُستخدم في صنع deepfake للتصيد، هجمات آلية، وتوليد كود خبيث. الحل: استخدام AI في الدفاع (EDR/XDR) وتوعية مستمرة.
+  </div>
+</section>
+
+<section class="section" id="resources">
+  <h2>موارد تعليمية مجانية موصى بها</h2>
+  <div class="cards-container">
+    <div class="card"><h3>منصة NCA</h3><p>دورات وتقارير رسمية.</p></div>
+    <div class="card"><h3>TryHackMe / HackTheBox</h3><p>تدريب عملي تفاعلي.</p></div>
+    <div class="card"><h3>Google Cybersecurity Certificate</h3><p>دورة مبتدئين على Coursera.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>هذا الموقع من تصميم وتطوير <strong>أحمد الحربي</strong> – جهد لنشر الوعي بالأمن السيبراني</p>
+  <p style="margin-top:1rem;">© ٢٠٢٦ – درع المستقبل</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+  particlesJS("particles-js", {
+    particles: { number: {value:60}, color: {value:"#00ff9d"}, opacity: {value:0.3}, size: {value:3}, line_linked: {enable:true, distance:140, color:"#00ff9d", opacity:0.25}, move: {enable:true, speed:1.5} },
+    interactivity: { events: {onhover: {enable:true, mode:"repulse"}}, modes: {repulse: {distance:80}} },
+    retina_detect: true
+  });
+
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver(e => { e.forEach(en => { if(en.isIntersecting) en.target.classList.add('visible'); }); }, {threshold:0.15});
+  sections.forEach(s => observer.observe(s));
+
+  document.getElementById('menuToggle').addEventListener('click', () => {
+    document.getElementById('mainNav').classList.toggle('active');
+  });
+</script>
+</body>
+</html>
